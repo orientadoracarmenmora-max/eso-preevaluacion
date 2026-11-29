@@ -827,7 +827,28 @@ html,body{font:11pt/1.4 Arial,sans-serif!important;background:#fff!important;col
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500&amp;display=swap">
-<style id="phonon-credits-style">.info-access-row{display:inline-flex;align-items:center;gap:.35rem;flex:none;max-width:100%}.info-access-row>.phonon-info-trigger{flex:none;min-width:2.15rem;padding:.3rem;border-radius:50%;aspect-ratio:1}.phonon-info-dialog{max-width:min(34rem,calc(100% - 2rem));max-height:85vh;overflow:auto;color:CanvasText;background:Canvas;border:1px solid currentColor;border-radius:1rem;padding:1.1rem}.phonon-info-dialog::backdrop{background:#0007}</style></head>
+<style id="phonon-credits-style">.info-access-row{display:inline-flex;align-items:center;gap:.35rem;flex:none;max-width:100%}.info-access-row>.phonon-info-trigger{flex:none;min-width:2.15rem;padding:.3rem;border-radius:50%;aspect-ratio:1}.phonon-info-dialog{max-width:min(34rem,calc(100% - 2rem));max-height:85vh;overflow:auto;color:CanvasText;background:Canvas;border:1px solid currentColor;border-radius:1rem;padding:1.1rem}.phonon-info-dialog::backdrop{background:#0007}</style><style id="ajustes-movil-preevaluacion">
+@media screen and (max-width: 650px) {
+  .cover > .garden-mask { display: none; }
+  main.wrap:has(> #screen > .cover) {
+    --edge-space: .75rem;
+    background: transparent;
+  }
+  main.wrap:has(> #screen > .cover)::before,
+  main.wrap:has(> #screen > .cover)::after { display: none; }
+  .common-bar #settings-menu[open] { flex: 0 1 100%; min-width: 0; }
+  .common-bar #settings-menu .access-panel {
+    position: static;
+    width: 100%;
+    max-height: none;
+    margin-top: .5rem;
+    padding: clamp(.5rem, 4vw, 1.25rem);
+  }
+  .access-panel .size-controls { flex-wrap: wrap; gap: .5rem; }
+  .access-panel #reset { overflow-wrap: anywhere; }
+}
+</style>
+</head>
 <body>
 <header class="common-header"><div class="wrap"><div class="common-bar"><details id="teacher-guide" class="teacher-guide"><summary aria-label="Información de la presentación">i</summary><div class="teacher-guide-panel">
 
