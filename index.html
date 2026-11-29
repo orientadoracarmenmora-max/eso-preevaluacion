@@ -53,7 +53,6 @@ form label{display:block;font-weight:650;font-size:.88rem}form input,form textar
   .tools select { min-width:0; max-width:72%; }
   .tool-row { display:flex; flex-wrap:wrap; gap:.35rem; }
   .status:not(:empty) { font-size:.69rem; color:var(--muted); padding:.3rem 0 0; }
-  .steps { display:grid; grid-template-columns:1fr; gap:.45rem; }
   .step-group { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem; border-bottom:1px solid var(--line); padding:0 0 .4rem; }
   .step-group:last-child { border:0; padding:0; }
   .step-group .phase-name { flex:1 0 100%; text-align:left; border:0; background:transparent; font-weight:700; padding:.12rem 0; }
@@ -367,9 +366,7 @@ main.wrap>#screen{display:flex;flex-direction:column;flex:1}
 
 
 @media screen{
-.cover .cover-message{max-width:none;text-align:center;margin:0 auto}
-.cover-message>span{display:block}
-.cover-message>span+span{margin-top:.3rem}
+.cover .cover-message{max-width:34ch;text-align:center;margin:0 auto;text-wrap:balance;line-height:1.35}
 .cover-message em{font-family:Reenie,cursive;font-size:1.65em;font-style:normal;color:var(--rust);line-height:1.1}
 .contraste .cover-message em{color:var(--ink)}
 }
@@ -621,7 +618,7 @@ main.wrap:has(.slide[data-page="3"]){padding-top:.5rem;padding-bottom:.8rem;}
 .brand-and-guide{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}.teacher-guide{position:relative;font-size:.78rem;z-index:150}.teacher-guide>summary{cursor:pointer;background:#f1ece4;border:1px solid #d8cfc3;border-radius:.35rem;padding:.3rem .65rem;color:#514653}.teacher-guide-panel{position:absolute;top:calc(100% + .5rem);left:0;width:min(47rem,88vw);max-height:72vh;overflow:auto;background:#fffaf1;color:#30233d;padding:1.4rem 1.6rem;border:1px solid #c9beb1;border-radius:.6rem;box-shadow:0 .6rem 2rem #30233d30;font:400 1rem/1.5 Atkinson,sans-serif;text-align:left}.teacher-guide-panel h2{font:400 1.9rem/1.15 Dekko,cursive}.teacher-guide-panel h3{font-size:1.1rem;margin:1.1rem 0 .5rem}.teacher-guide-panel li{margin-bottom:1rem}.teacher-guide-panel ol{padding-left:1.3rem}
 @media print{.teacher-guide{display:none!important}}
 
-.common-bar{display:flex;align-items:center;gap:.9rem;position:relative;padding:.6rem 0;flex-wrap:wrap;color:#514653;font-size:.9rem}.common-bar>button,.common-bar>details>summary{background:transparent;border:0;border-radius:.2rem;padding:.25rem .1rem;text-decoration:underline;text-underline-offset:.2rem;cursor:pointer;font:inherit;color:inherit}.common-bar #stop:disabled{opacity:.5;cursor:default}.common-bar #settings-menu{margin-left:auto}.common-bar>details{position:relative}.common-bar>details>summary{list-style:none}.common-bar>details>summary::before{content:'▸ ';}.common-bar>details[open]>summary::before{content:'▾ ';}.common-bar .teacher-guide>summary{box-sizing:border-box;width:1.6rem;height:1.6rem;min-height:0;padding:0;border:1px solid #b9aaa8;border-radius:50%;background:#fffaf1;color:#514653;display:grid;place-content:center;text-decoration:none;font:700 .95rem Atkinson,sans-serif}.common-bar .teacher-guide>summary::before{content:none}.common-bar .teacher-guide[open]>summary{background:#514653;color:#fffaf1}.common-bar .teacher-guide-panel{top:calc(100% + .5rem);font-size:1rem}.voice-panel,.access-panel{position:absolute;top:calc(100% + .7rem);left:0;display:grid;gap:1rem;width:min(23rem,88vw);padding:1.25rem;background:#fffdf8;color:#30233d;border:1px solid #c9beb1;border-radius:.8rem;box-shadow:0 .5rem 1.5rem #30233d25;z-index:200;max-height:75vh;overflow:auto;}.access-panel{right:0;left:auto}.voice-panel label,.access-panel label{display:grid;gap:.4rem}.voice-panel select,.access-panel select{width:100%;min-width:0;background:#fffdf8}.size-controls{display:flex;align-items:center;justify-content:space-between;gap:1rem}.size-controls output{font-weight:700}.size-controls button{min-width:3rem;min-height:3rem}.access-panel #reset{background:#514653;color:#fffdf8;padding:.7rem}.access-panel label.motion-label{display:flex;align-items:center;gap:.5rem}.course-row{display:flex;justify-content:flex-end;padding:.25rem 0 .5rem;font-size:.8rem}.piper-loading progress{display:block;width:100%;height:.3rem;accent-color:#8a9e8c}.piper-loading progress[hidden]{display:none}.piper-loading small{font-size:.75rem}.common-bar #index-menu .menu-panel{left:0;right:auto}.common-header .status:empty{display:none}
+.common-bar{display:flex;align-items:center;gap:.9rem;position:relative;padding:.6rem 0;flex-wrap:wrap;color:#514653;font-size:.9rem}.common-bar>button,.common-bar>details>summary{background:transparent;border:0;border-radius:.2rem;padding:.25rem .1rem;text-decoration:underline;text-underline-offset:.2rem;cursor:pointer;font:inherit;color:inherit}.common-bar #stop:disabled{opacity:.5;cursor:default}.common-bar #settings-menu{margin-left:auto}.common-bar>details{position:relative}.common-bar>details>summary{list-style:none}.common-bar>details>summary::before{content:'▸ ';}.common-bar>details[open]>summary::before{content:'▾ ';}.common-bar .teacher-guide>summary{box-sizing:border-box;width:1.6rem;height:1.6rem;min-height:0;padding:0;border:1px solid #b9aaa8;border-radius:50%;background:#fffaf1;color:#514653;display:grid;place-content:center;text-decoration:none;font:700 .95rem Atkinson,sans-serif}.common-bar .teacher-guide>summary::before{content:none}.common-bar .teacher-guide[open]>summary{background:#514653;color:#fffaf1}.common-bar .teacher-guide-panel{top:calc(100% + .5rem);font-size:1rem}.voice-panel,.access-panel{position:absolute;top:calc(100% + .7rem);left:0;display:grid;gap:1rem;width:min(23rem,88vw);padding:1.25rem;background:#fffdf8;color:#30233d;border:1px solid #c9beb1;border-radius:.8rem;box-shadow:0 .5rem 1.5rem #30233d25;z-index:200;max-height:75vh;overflow:auto;}.access-panel{right:0;left:auto}.voice-panel label,.access-panel label{display:grid;gap:.4rem}.voice-panel select,.access-panel select{width:100%;min-width:0;background:#fffdf8}.size-controls{display:flex;align-items:center;justify-content:space-between;gap:1rem}.size-controls output{font-weight:700}.size-controls button{min-width:3rem;min-height:3rem}.access-panel #reset{background:#514653;color:#fffdf8;padding:.7rem}.access-panel label.motion-label{display:flex;align-items:center;gap:.5rem}.course-row{display:flex;justify-content:flex-end;padding:.25rem 0 .5rem;font-size:.8rem}.piper-loading progress{display:block;width:100%;height:.3rem;accent-color:#8a9e8c}.piper-loading progress[hidden]{display:none}.piper-loading small{font-size:.75rem}.common-header .status:empty{display:none}
 body[data-font="Arial"] #screen *,body[data-font="Arial"] .teacher-guide-panel *{font-family:Arial,sans-serif!important}body[data-font="Verdana"] #screen *,body[data-font="Verdana"] .teacher-guide-panel *{font-family:Verdana,sans-serif!important}
 body[data-contrast="dark"],body[data-contrast="dark"] header,body[data-contrast="dark"] main,body[data-contrast="dark"] #screen *,body[data-contrast="dark"] .menu-panel,body[data-contrast="dark"] .menu-panel *,body[data-contrast="dark"] .teacher-guide-panel,body[data-contrast="dark"] .teacher-guide-panel *,body[data-contrast="dark"] footer *{background:#000!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important}
 body[data-contrast="light"],body[data-contrast="light"] header,body[data-contrast="light"] main,body[data-contrast="light"] #screen *,body[data-contrast="light"] .menu-panel,body[data-contrast="light"] .menu-panel *,body[data-contrast="light"] .teacher-guide-panel,body[data-contrast="light"] .teacher-guide-panel *,body[data-contrast="light"] footer *{background:#fff!important;color:#000!important;border-color:#000!important;box-shadow:none!important}
@@ -705,7 +702,7 @@ main.wrap:has(.slide[data-page="6"])::before,main.wrap:has(.slide[data-page="6"]
 .sin-animaciones .farewell-bottom-botanical{animation:none!important}@media(prefers-reduced-motion:reduce){.slide[data-page="10"] .farewell-bottom-botanical{animation:none}}
 }
 
-@media screen{.cover .cover-message em{font-size:2.15em;line-height:1.08;display:inline-block;vertical-align:baseline;}.cover-message>span+span{margin-top:.5rem;}}
+@media screen{.cover .cover-message em{font-size:2.15em;line-height:1.08;display:inline-block;vertical-align:baseline;}}
 
 @media screen{
 #traffic .traffic-topic .topic-name{display:grid!important;grid-template-columns:1.6rem minmax(0,1fr);align-items:center;justify-content:initial;gap:.65rem;width:100%;max-width:18rem;padding:.6rem .8rem .6rem 1.3rem;text-align:left;}
@@ -863,7 +860,6 @@ html,body{font:11pt/1.4 Arial,sans-serif!important;background:#fff!important;col
 }
 .common-bar #settings-menu > summary::before { content: none; }
 .common-bar summary::-webkit-details-marker { display: none; }
-.common-bar #index-menu { grid-area: 2 / 1 / 3 / -1; justify-self: start; }
 .reading-controls {
   grid-area: 1 / 2;
   display: flex;
@@ -915,11 +911,10 @@ html,body{font:11pt/1.4 Arial,sans-serif!important;background:#fff!important;col
 <button id="pause" class="reading-icon" type="button" aria-label="Pausar" title="Pausar" disabled><span aria-hidden="true">Ⅱ</span></button>
 <button id="stop" class="reading-icon" type="button" aria-label="Parar" title="Parar" disabled><span aria-hidden="true">■</span></button>
 </div>
-<details id="index-menu"><summary>Índice</summary><nav class="steps menu-panel" id="steps" aria-label="Pantallas de la tutoría"></nav></details>
 <details id="settings-menu"><summary aria-label="Accesibilidad"><svg class="access-universal-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="6.5" r="1" fill="currentColor" stroke="none"/><path d="M7 10h10m-5 0v4m0 0-2.5 4m2.5-4 2.5 4"/></svg></summary><div class="access-panel menu-panel"><div class="size-controls"><button id="smaller" type="button" aria-label="Reducir tamaño de letra">A−</button><output id="size-percent" aria-live="polite">100 %</output><button id="larger" type="button" aria-label="Aumentar tamaño de letra">A+</button></div><label>Tipo de letra <select id="font-choice"><option value="original">Original</option><option value="Arial">Arial</option><option value="Verdana">Verdana</option></select></label><label>Contraste <select id="contrast"><option value="original">Presentación original</option><option value="dark">Blanco sobre negro</option><option value="light">Negro sobre blanco</option></select></label><label class="motion-label"><input id="motion" type="checkbox"> Reducir animaciones</label><button id="reset" type="button">Restablecer diseño</button><details id="voice-menu"><summary>Elegir voz y velocidad</summary><div class="voice-panel menu-panel"><label>Voz <select id="voice"></select></label><div class="piper-loading"><progress id="piper-progress" max="100" hidden aria-label="Carga de la voz"></progress><small id="piper-loading-label" role="status"></small></div><label>Velocidad <select id="speed"><option value=".65">Muy pausada</option><option value=".9">Tranquila</option><option value="1" selected>Normal</option><option value="1.15">Más rápida</option></select></label><button id="test-voice" type="button">Probar voz en esta diapositiva</button></div></details></div></details>
 </div><select id="curso" hidden aria-hidden="true" tabindex="-1"></select><p id="speech-status" class="status" role="status"></p></div></header>
 <main class="wrap" id="main"><div id="screen"></div></main>
-<footer class="wrap foot"><p id="progress" aria-live="polite"></p><div class="navbuttons"><button id="prev" type="button">Anterior</button><button id="next" class="primary" type="button">Siguiente</button></div></footer>
+<footer class="wrap foot"><p id="progress" aria-live="polite"></p><div class="navbuttons"><button id="prev" type="button">Anterior</button><button id="home" type="button" aria-label="Volver a la portada" title="Volver a la portada" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6"/></svg></button><button id="next" class="primary" type="button">Siguiente</button></div></footer>
 <article id="printable"></article>
 <dialog id="prediction-dialog" aria-labelledby="prediction-dialog-title"><div class="prediction-dialog-head"><h2 id="prediction-dialog-title">Evidencias y mejoras concretas</h2><button id="close-prediction-dialog" type="button" aria-label="Cerrar información">Cerrar ×</button></div><div id="prediction-dialog-content"></div></dialog>
 <script data-module="jspdf.umd.min.js">
@@ -1509,7 +1504,7 @@ function element(tag,value){
 function prompt(index){ return courses['1.º ESO'][index]; }
 const screens = [
  ['Inicio','¿Cómo vamos? ¿Qué podemos cambiar?', '',
-  () => `<p class="lead cover-message"><span>Una tutoría para mirar cómo nos ha ido</span><span>y decidir qué queremos mejorar</span></p>
+  () => `<p class="lead cover-message">Una tutoría para mirar cómo nos ha ido y decidir <strong>qué queremos mejorar</strong></p>
   `],
  ['Previsión','¿Qué resultado espero?','Me miro a mí',
   () => `<p class="lead">En tu cuaderno, en un folio o en la hoja que te vamos a pasar, escribe una fila por cada asignatura que cursas, incluidas las optativas. Después, rellena la tabla.</p>
@@ -1787,13 +1782,10 @@ function render(focus = false){
   $('progress').textContent='#orientadoracarmenmora';
   $('progress').hidden=false;
   $('prev').disabled = position === 0;
+  $('home').hidden = position === 0;
   $('prev').textContent='←';$('prev').setAttribute('aria-label','Página anterior');$('prev').title='Página anterior';
   $('next').hidden=position===screens.length-1;
-  $('next').textContent='→';$('next').setAttribute('aria-label',position===screens.length-1?'Volver al inicio':'Página siguiente');$('next').title=position===screens.length-1?'Volver al inicio':'Página siguiente';
-  for(const [index,button] of Array.from($('steps').querySelectorAll('[data-step]')).entries()){
-    if(index === position) button.setAttribute('aria-current','step');
-    else button.removeAttribute('aria-current');
-  }
+  $('next').textContent='→';$('next').setAttribute('aria-label','Página siguiente');$('next').title='Página siguiente';
   updatePrint();
   if(focus){
     heading.focus({preventScroll:true});
@@ -1812,7 +1804,6 @@ function go(index){
   if(!screens[index]) return;
   if((position===5&&index>5)||index===7){if(selectedCommitments().length<minimumCommitments()){window.alert(minimumCommitments()===1?'Marcad el compromiso de la única área que necesitamos mejorar o cambiar.':'Marcad al menos dos compromisos escritos de áreas distintas para llevar a la evaluación.');if(index===7&&position!==5){position=5;render(true);}return;}}
   stopSpeech();
-  $('index-menu').open = false;
   $('settings-menu').open = false;
   $('teacher-guide').open = false;
   position = index;
@@ -1864,40 +1855,14 @@ $('curso').onchange = () => {
   save();
   render();
 };
-const navigation = [
-  ['Previsión personal',[1]],
-  ['Miramos a la clase',[2,3,4]],
-  ['Propuestas',[5,6]],
-  ['Acta y revisión',[7,8,9,10]]
-];
-for(const [groupIndex,[name,indices]] of navigation.entries()){
-  const group = element('div');
-  group.className = 'step-group';
-  const phaseButton = element('button',name);
-  phaseButton.className = 'phase-name';
-  phaseButton.type = 'button';
-  phaseButton.onclick = () => go(indices[0]);
-  group.append(phaseButton);
-  const steps = groupIndex === 0 ? [0,...indices] : indices;
-  for(const index of steps){
-    const [label] = screens[index];
-    const button = element('button',index === 0 ? 'Inicio' : String(index + 1));
-    button.dataset.step = index;
-    button.type = 'button';
-    button.setAttribute('aria-label',label);
-    button.title = label;
-    button.onclick = () => go(index);
-    group.append(button);
-  }
-  $('steps').append(group);
-}
 $('screen').addEventListener('click',event => {
   const button = event.target.closest('[data-go]');
   if(button) go(Number(button.dataset.go));
 });
 $('prev').onclick = () => go(position - 1);
-$('next').onclick = () => go((position + 1) % screens.length);
-const menus = [$('index-menu'),$('settings-menu'),$('teacher-guide')];
+$('home').onclick = () => go(0);
+$('next').onclick = () => go(position + 1);
+const menus = [$('settings-menu'),$('teacher-guide')];
 for(const menu of menus){
   menu.addEventListener('toggle', () => {
     if(menu.open) menus.filter(other => other !== menu).forEach(other => { other.open = false; });
