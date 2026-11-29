@@ -33,10 +33,45 @@ function createPresentationReader({voiceSelect,speedSelect,status,busy,progress,
  async function preload(){if(ready||loading||failed)return;if(!Audio||!window.Worker||!window.WebAssembly){failure(new Error('Piper no compatible'));return;}
  loading=true;progress.hidden=false;progress.removeAttribute('value');progressLabel.textContent='Cargando Piper…';refresh();
  try{await request({preload:true,text:'',speed:1});ready=true;loading=false;progress.hidden=false;progress.value=100;progressLabel.textContent='Piper lista';refresh();}catch(e){failure(e);}}
- function stop(){run++;phononPlayback?.abort();phononPlayback=null;if(nativeActive)synth?.cancel();nativeActive=false;if(source){source.onended=null;try{source.stop();source.disconnect();}catch{}source=null;}busy(false);}
- function nativeRead(text,voice,id){return new Promise(resolve=>{if(id!==run)return resolve();if(!synth||!voice){status('No hay una voz disponible.');return resolve();}
+ let pauseGate, resumeReading, activeAudio;
+ function setAudio(context) {
+  activeAudio = context;
+  if (pauseGate) void context.suspend().catch(() => {});
+ }
+ function togglePause() {
+  if (pauseGate) {
+   pauseGate = null;
+   resumeReading();
+   resumeReading = null;
+   if (nativeActive) synth.resume();
+   if (activeAudio) void activeAudio.resume().catch(() => {});
+  } else {
+   pauseGate = new Promise(resolve => { resumeReading = resolve; });
+   if (nativeActive) synth.pause();
+   if (activeAudio) void activeAudio.suspend().catch(() => {});
+  }
+  return Boolean(pauseGate);
+ }
+ function stop(){
+  run++;
+  phononPlayback?.abort();
+  phononPlayback=null;
+  if(nativeActive){
+   synth.cancel();
+   if(pauseGate) synth.resume();
+  }
+  nativeActive=false;
+  resumeReading?.();
+  pauseGate=resumeReading=activeAudio=null;
+  if(source){source.onended=null;try{source.stop();source.disconnect();}catch{}source=null;}
+  busy(false);
+ }
+ async function nativeRead(text,voice,id){
+ if(pauseGate) await pauseGate;
+ return new Promise(resolve=>{if(id!==run)return resolve();if(!synth||!voice){status('No hay una voz disponible.');return resolve();}
  const utterance=new SpeechSynthesisUtterance(text);utterance.voice=voice;utterance.lang=voice.lang;utterance.rate=Number(speedSelect.value)||1;nativeActive=true;
  utterance.onend=()=>{nativeActive=false;resolve();};utterance.onerror=()=>{nativeActive=false;status('No se pudo reproducir esta voz.');resolve();};synth.speak(utterance);});}
+
  async function speak(text){stop();const id=run;const selected=voiceSelect.value;const {google,device}=nativeVoices();if(selected==='piper')preload();
  const native=selected==='google'?(google||device):selected==='device'?device:voices.find(v=>v.voiceURI===selected)||(google||device);
  const usePiper=selected==='piper'&&ready;
@@ -46,15 +81,15 @@ function createPresentationReader({voiceSelect,speedSelect,status,busy,progress,
  busy(true);try{
  if(phononVoice){
  const playback=new AbortController();phononPlayback=playback;status('');
- await phonon.play(text,phononVoice,Number(speedSelect.value)||1,playback.signal);
- }else if(usePiper){audio||=new Audio();await audio.resume();status('');for(let paragraphIndex=0;paragraphIndex<paragraphs.length;paragraphIndex++){if(id!==run)return;const data=await request({text:paragraphs[paragraphIndex],speed:Number(speedSelect.value)||1,pauseSeconds:trafficPauses?0.55:0.35});if(id!==run)return;
+ await phonon.play(text,phononVoice,Number(speedSelect.value)||1,playback.signal,setAudio);
+ }else if(usePiper){audio||=new Audio();const readyAudio=audio.resume();setAudio(audio);await readyAudio;status('');for(let paragraphIndex=0;paragraphIndex<paragraphs.length;paragraphIndex++){if(id!==run)return;const data=await request({text:paragraphs[paragraphIndex],speed:Number(speedSelect.value)||1,pauseSeconds:trafficPauses?0.55:0.35});if(id!==run)return;
  const buffer=audio.createBuffer(1,data.pcm.length,data.sampleRate);buffer.getChannelData(0).set(data.pcm);source=audio.createBufferSource();source.buffer=buffer;source.connect(audio.destination);status('');
  await new Promise(resolve=>{source.onended=()=>{source?.disconnect();source=null;resolve();};source.start();});
  if(paragraphIndex<paragraphs.length-1&&id===run)await new Promise(resolve=>setTimeout(resolve,750));}
  }else{status('');
  for(let paragraphIndex=0;paragraphIndex<paragraphs.length;paragraphIndex++){const sentences=paragraphs[paragraphIndex].match(/[^.!?…]+[.!?…]*/g)||[paragraphs[paragraphIndex]];for(let sentenceIndex=0;sentenceIndex<sentences.length;sentenceIndex++){if(id!==run)return;await nativeRead(sentences[sentenceIndex],native,id);if(sentenceIndex<sentences.length-1&&id===run)await new Promise(resolve=>setTimeout(resolve,trafficPauses?550:350));}if(paragraphIndex<paragraphs.length-1&&id===run)await new Promise(resolve=>setTimeout(resolve,750));}}
- }catch(e){if(id!==run)return;status('');await nativeRead(text,device,id);
- }finally{if(id===run)busy(false);}
+ }catch(e){if(id!==run)return;activeAudio=null;status('');await nativeRead(text,device,id);
+ }finally{if(id===run)stop();}
  }
  voiceSelect.addEventListener('change',()=>{preferred=voiceSelect.value;try{localStorage.setItem('preeval-reader-voice',preferred);}catch{}stop();if(preferred==='piper')preload();
  if(preferred.startsWith('phonon:'))void phonon.preload().catch(()=>{});});
@@ -65,6 +100,6 @@ function createPresentationReader({voiceSelect,speedSelect,status,busy,progress,
  refresh();
  // Give browsers a moment to populate the Google voice list before loading fallback weights.
  setTimeout(warmDefault,500);
- return {speak,stop,refresh,preload};
+ return {speak,stop,refresh,preload,togglePause};
 }
 

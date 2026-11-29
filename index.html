@@ -836,21 +836,65 @@ html,body{font:11pt/1.4 Arial,sans-serif!important;background:#fff!important;col
   }
   main.wrap:has(> #screen > .cover)::before,
   main.wrap:has(> #screen > .cover)::after { display: none; }
-  .common-bar #settings-menu[open] { flex: 0 1 100%; min-width: 0; }
-  .common-bar #settings-menu .access-panel {
-    position: static;
-    width: 100%;
-    max-height: none;
-    margin-top: .5rem;
-    padding: clamp(.5rem, 4vw, 1.25rem);
-  }
   .access-panel .size-controls { flex-wrap: wrap; gap: .5rem; }
   .access-panel #reset { overflow-wrap: anywhere; }
+}
+
+.common-bar {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: .3rem;
+}
+.common-bar #teacher-guide { grid-area: 1 / 1; justify-self: start; }
+.common-bar #teacher-guide > summary {
+  width: 44px;
+  height: 44px;
+  font-size: 1.1rem;
+}
+.common-bar #settings-menu { grid-area: 1 / 3; margin: 0; }
+.common-bar #settings-menu > summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.common-bar #settings-menu > summary::before { content: none; }
+.common-bar summary::-webkit-details-marker { display: none; }
+.common-bar #index-menu { grid-area: 2 / 1 / 3 / -1; justify-self: start; }
+.reading-controls {
+  grid-area: 1 / 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .25rem;
+  white-space: nowrap;
+}
+.reading-controls button {
+  min-height: 38px;
+  padding: .2rem .5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.reading-controls .reading-icon { width: 38px; min-width: 38px; padding: 0; }
+.reading-controls button:disabled { opacity: .5; cursor: default; }
+#voice-menu .voice-panel {
+  position: static;
+  width: auto;
+  max-height: none;
+  padding: .5rem 0 0;
+  border: 0;
+  box-shadow: none;
 }
 </style>
 </head>
 <body>
-<header class="common-header"><div class="wrap"><div class="common-bar"><details id="teacher-guide" class="teacher-guide"><summary aria-label="Información de la presentación">i</summary><div class="teacher-guide-panel">
+<header class="common-header"><div class="wrap"><div class="common-bar"><details id="teacher-guide" class="teacher-guide"><summary aria-label="Información de la presentación">ⓘ</summary><div class="teacher-guide-panel">
 
 
 <h2>Tutoría · 55 minutos</h2>
@@ -866,10 +910,13 @@ html,body{font:11pt/1.4 Arial,sans-serif!important;background:#fff!important;col
 <h3>Lectura y accesibilidad</h3><p>«Escuchar» explica brevemente qué hacer en la pantalla. «Accesibilidad» permite cambiar tamaño, fuente y contraste, reducir animaciones y restablecer el diseño sin borrar las respuestas.</p>
 
 <section id="licencias-documento" aria-label="Licencias del material"><p>Material didáctico original de Carmen Martínez Mora · <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a>.</p><section class="phonon-credits" aria-label="Voces y licencias"><p>Voces y licencias: <a href="https://huggingface.co/gradium/phonon-40m-es">Phonon 40M Español</a> de Gradium · versión Q8 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a> (uso no comercial). · <a href="https://huggingface.co/gradium/phonon-voices">Catálogo de voces de Gradium</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></section></section></div></details>
-<button id="listen" type="button">▶ Escuchar</button><button id="stop" type="button" disabled>■ Detener</button>
-<details id="voice-menu"><summary>Elegir voz y velocidad</summary><div class="voice-panel menu-panel"><label>Voz <select id="voice"></select></label><div class="piper-loading"><progress id="piper-progress" max="100" hidden aria-label="Carga de la voz"></progress><small id="piper-loading-label" role="status"></small></div><label>Velocidad <select id="speed"><option value=".65">Muy pausada</option><option value=".9">Tranquila</option><option value="1" selected>Normal</option><option value="1.15">Más rápida</option></select></label><button id="test-voice" type="button">Probar voz en esta diapositiva</button></div></details>
+<div class="reading-controls" role="group" aria-label="Lectura en voz alta">
+<button id="listen" type="button">Escuchar</button>
+<button id="pause" class="reading-icon" type="button" aria-label="Pausar" title="Pausar" disabled><span aria-hidden="true">Ⅱ</span></button>
+<button id="stop" class="reading-icon" type="button" aria-label="Parar" title="Parar" disabled><span aria-hidden="true">■</span></button>
+</div>
 <details id="index-menu"><summary>Índice</summary><nav class="steps menu-panel" id="steps" aria-label="Pantallas de la tutoría"></nav></details>
-<details id="settings-menu"><summary>Accesibilidad</summary><div class="access-panel menu-panel"><div class="size-controls"><button id="smaller" type="button" aria-label="Reducir tamaño de letra">A−</button><output id="size-percent" aria-live="polite">100 %</output><button id="larger" type="button" aria-label="Aumentar tamaño de letra">A+</button></div><label>Tipo de letra <select id="font-choice"><option value="original">Original</option><option value="Arial">Arial</option><option value="Verdana">Verdana</option></select></label><label>Contraste <select id="contrast"><option value="original">Presentación original</option><option value="dark">Blanco sobre negro</option><option value="light">Negro sobre blanco</option></select></label><label class="motion-label"><input id="motion" type="checkbox"> Reducir animaciones</label><button id="reset" type="button">Restablecer diseño</button></div></details>
+<details id="settings-menu"><summary aria-label="Accesibilidad"><svg class="access-universal-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="6.5" r="1" fill="currentColor" stroke="none"/><path d="M7 10h10m-5 0v4m0 0-2.5 4m2.5-4 2.5 4"/></svg></summary><div class="access-panel menu-panel"><div class="size-controls"><button id="smaller" type="button" aria-label="Reducir tamaño de letra">A−</button><output id="size-percent" aria-live="polite">100 %</output><button id="larger" type="button" aria-label="Aumentar tamaño de letra">A+</button></div><label>Tipo de letra <select id="font-choice"><option value="original">Original</option><option value="Arial">Arial</option><option value="Verdana">Verdana</option></select></label><label>Contraste <select id="contrast"><option value="original">Presentación original</option><option value="dark">Blanco sobre negro</option><option value="light">Negro sobre blanco</option></select></label><label class="motion-label"><input id="motion" type="checkbox"> Reducir animaciones</label><button id="reset" type="button">Restablecer diseño</button><details id="voice-menu"><summary>Elegir voz y velocidad</summary><div class="voice-panel menu-panel"><label>Voz <select id="voice"></select></label><div class="piper-loading"><progress id="piper-progress" max="100" hidden aria-label="Carga de la voz"></progress><small id="piper-loading-label" role="status"></small></div><label>Velocidad <select id="speed"><option value=".65">Muy pausada</option><option value=".9">Tranquila</option><option value="1" selected>Normal</option><option value="1.15">Más rápida</option></select></label><button id="test-voice" type="button">Probar voz en esta diapositiva</button></div></details></div></details>
 </div><select id="curso" hidden aria-hidden="true" tabindex="-1"></select><p id="speech-status" class="status" role="status"></p></div></header>
 <main class="wrap" id="main"><div id="screen"></div></main>
 <footer class="wrap foot"><p id="progress" aria-live="polite"></p><div class="navbuttons"><button id="prev" type="button">Anterior</button><button id="next" class="primary" type="button">Siguiente</button></div></footer>
@@ -1367,7 +1414,7 @@ function createPhononReader({progress, report}) {
     return modelPromise;
   }
 
-  async function play(text, voice, speed, signal) {
+  async function play(text, voice, speed, signal, setAudio) {
     const Audio = window.AudioContext || window.webkitAudioContext;
     const audio = new Audio();
     const close = () => { if (audio.state !== 'closed') void audio.close().catch(() => {}); };
@@ -1376,7 +1423,9 @@ function createPhononReader({progress, report}) {
     const onAbort = () => { close(); resolveAbort(); };
     signal.addEventListener('abort', onAbort, {once: true});
     try {
-      const [model] = await Promise.all([preload(), audio.resume()]);
+      const audioReady = audio.resume();
+      setAudio(audio);
+      const [model] = await Promise.all([preload(), audioReady]);
       if (signal.aborted) return;
       const stream = model.stream(text, {voice, signal});
       void stream.done.catch(() => {});
@@ -1409,7 +1458,7 @@ function createPhononReader({progress, report}) {
 }
 
 </script>
-<script src="speech-engine.js?v=20261127-4"></script>
+<script src="speech-engine.js?v=controles-lectura"></script>
 <script>
 'use strict';
 const courses = {"1.º ESO": ["Contrasta tu previsión con evidencias de pruebas, trabajos y devoluciones. ¿En qué materias el esfuerzo y el resultado van en la misma dirección?", "¿Tu método te ayuda a recuperar y aplicar lo aprendido sin mirar los apuntes? ¿Qué ha cambiado en la exigencia o en el tiempo que necesitas desde la ESO?", "Elige una materia y ajusta un método. ¿Qué probarás, durante cuánto tiempo y con qué evidencia valorarás el resultado?", "¿Qué hábitos colectivos nos están ayudando a adaptarnos al ritmo de ESO? ¿Qué nos quita tiempo útil de trabajo?", "Ejemplo: «Dejamos dudas para el final. Cada semana reservaremos un momento para anotarlas y plantearlas. En tres semanas revisaremos cuántas hemos resuelto».", "Ejemplo: «Nos cuesta calibrar el nivel esperado. Pedimos comentar un ejemplo de respuesta con sus criterios para orientar la preparación de la próxima prueba»."], "2.º ESO": ["Estima el resultado con evidencias recientes. ¿Qué previsión es más incierta y qué puedes ajustar antes de la próxima prueba?", "¿Qué parte de tu estudio mejora el recuerdo y la aplicación? ¿Cómo afectan la acumulación de pruebas, el ritmo y la presión a tu preparación?", "Identifica una prioridad y una acción sostenible. ¿Qué vas a hacer, qué tiempo protegerás y cuándo pedirás apoyo si el plan se complica?", "¿Cómo afecta el ritmo de la clase a la concentración y a la participación? ¿Qué prácticas ayudan a gestionar las semanas de más carga?", "Ejemplo: «Dejamos simulacros para los últimos días. Durante tres semanas haremos una práctica breve cada semana y revisaremos los errores recurrentes».", "Ejemplo: «Se concentran varias pruebas en algunas semanas. Pedimos revisar el calendario cuando sea viable y avisar con antelación de los cambios para poder distribuir el estudio»."]};
@@ -1848,7 +1897,7 @@ $('screen').addEventListener('click',event => {
 });
 $('prev').onclick = () => go(position - 1);
 $('next').onclick = () => go((position + 1) % screens.length);
-const menus = [$('index-menu'),$('settings-menu'),$('teacher-guide'),$('voice-menu')];
+const menus = [$('index-menu'),$('settings-menu'),$('teacher-guide')];
 for(const menu of menus){
   menu.addEventListener('toggle', () => {
     if(menu.open) menus.filter(other => other !== menu).forEach(other => { other.open = false; });
@@ -1879,8 +1928,20 @@ $('close-prediction-dialog').onclick=()=>$('prediction-dialog').close();
 $('prediction-dialog').addEventListener('click',event=>{if(event.target===$('prediction-dialog')){const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close();}});
 $('listen').onclick = listen;
 $('stop').onclick = () => stopSpeech('Lectura detenida');
-$('stop').disabled = true;
-reader=createPresentationReader({voiceSelect:$('voice'),speedSelect:$('speed'),status:message=>{$('speech-status').textContent=message;},busy:active=>{$('stop').disabled=!active;},progress:$('piper-progress'),progressLabel:$('piper-loading-label')});
+function showPause(paused) {
+  const button = $('pause');
+  const label = paused ? 'Reanudar' : 'Pausar';
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  button.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
+}
+reader=createPresentationReader({voiceSelect:$('voice'),speedSelect:$('speed'),
+  status:message=>{$('speech-status').textContent=message;},
+  busy:active=>{
+    $('stop').disabled = $('pause').disabled = !active;
+    if(!active) showPause(false);
+  },progress:$('piper-progress'),progressLabel:$('piper-loading-label')});
+$('pause').onclick = () => showPause(reader.togglePause());
 $('test-voice').onclick=listen;
 $('speed').onchange = () => { state.speed = $('speed').value; save(); };
 $('voice').onchange = () => stopSpeech();
