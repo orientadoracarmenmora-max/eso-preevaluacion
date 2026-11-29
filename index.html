@@ -921,6 +921,35 @@ html,body{font:11pt/1.4 Arial,sans-serif!important;background:#fff!important;col
   #traffic .lights input { flex: none; margin: 0; }
   .traffic-reminder { display: block; margin-top: .35em; font-size: .86em; }
 }
+
+.prediction-mobile-label, .prediction-continue { display: none; }
+@media screen and (max-width: 750px) {
+  .prediction-continue { display: block; margin: 1rem 0 0 auto; }
+}
+@media screen and (max-width: 750px) {
+  .prediction-table { overflow: visible; }
+  .prediction-table table,
+  .prediction-table tbody,
+  .prediction-table tr { display: block; width: 100%; min-width: 0; }
+  .prediction-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .prediction-sheet .prediction-table td {
+    display: block;
+    width: 100%;
+    padding: .55rem .65rem;
+    text-align: left;
+    font-size: .95rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .prediction-mobile-label { display: block; margin-bottom: .15rem; font-weight: 700; }
+  .prediction-mobile-label small { display: block; font-size: .9em; font-weight: 400; }
+}
 </style>
 </head>
 <body>
@@ -1543,8 +1572,14 @@ const screens = [
  ['Previsión','¿Qué resultado espero?','Me miro a mí',
   () => `<p class="lead">En tu cuaderno, en un folio o en la hoja que te vamos a pasar, escribe una fila por cada asignatura que cursas, incluidas las optativas. Después, rellena la tabla.</p>
   <p>Piensa qué nota esperas, qué te hace pensarlo y qué puedes cambiar. Aquí tienes un ejemplo:</p>
-  <div class="prediction-table"><table aria-label="Ejemplo de reflexión por asignatura"><thead><tr><th>Asignatura</th><th>Calificación que espero</th><th>Calificación real<br><small>(postevaluación)</small></th><th>¿Qué me hace pensarlo?<br><small>(evidencia)</small></th><th>¿Qué necesito mejorar?<br><small>(mejora concreta)</small></th></tr></thead><tbody><tr><td>Historia</td><td>5</td><td aria-label="Calificación real: se completará en la postevaluación"></td><td>Tengo un trabajo pendiente que no entregué y solo estudié el día antes del examen.</td><td>No dejaré más trabajos sin entregar y empezaré a estudiar con más antelación.</td></tr></tbody></table></div>
-  <div class="prediction-actions"><details class="prediction-more"><summary aria-label="Más información sobre una evidencia y una mejora concreta"><span aria-hidden="true">+</span></summary><div class="note"><h3>¿Qué es una evidencia?</h3><p>Un dato concreto que te ayuda a explicar la nota que esperas. Por ejemplo:</p><ul><li>Me falta un trabajo por entregar.</li><li>Solo he estudiado el día antes del examen.</li></ul><h3>¿Qué es una mejora concreta?</h3><p>Una acción que puedes llevar a la práctica para buscar una solución y mejorar. Relaciona esa acción con lo que te ha pasado:</p><ul><li><strong>Me falta un trabajo por entregar.</strong> → No dejaré más trabajos sin entregar.</li><li><strong>Solo he estudiado el día antes del examen.</strong> → Empezaré a estudiar con más antelación y dedicaré más tiempo a esta asignatura.</li></ul></div></details></div><p class="annotation">Esta reflexión es tuya.</p>`],
+  <div class="prediction-table"><table role="table" aria-label="Ejemplo de reflexión por asignatura"><thead role="rowgroup"><tr role="row"><th role="columnheader">Asignatura</th><th role="columnheader">Calificación que espero</th><th role="columnheader">Calificación real<br><small>(postevaluación)</small></th><th role="columnheader">¿Qué me hace pensarlo?<br><small>(evidencia)</small></th><th role="columnheader">¿Qué necesito mejorar?<br><small>(mejora concreta)</small></th></tr></thead><tbody role="rowgroup"><tr role="row">
+  <td role="cell"><span class="prediction-mobile-label" aria-hidden="true">Asignatura</span>Historia</td>
+  <td role="cell"><span class="prediction-mobile-label" aria-hidden="true">Calificación que espero</span>5</td>
+  <td role="cell" aria-label="Calificación real: se completará en la postevaluación"><span class="prediction-mobile-label" aria-hidden="true">Calificación real <small>Se completará en la postevaluación</small></span></td>
+  <td role="cell"><span class="prediction-mobile-label" aria-hidden="true">¿Qué me hace pensarlo?</span>Tengo un trabajo pendiente que no entregué y solo estudié el día antes del examen.</td>
+  <td role="cell"><span class="prediction-mobile-label" aria-hidden="true">¿Qué necesito mejorar?</span>No dejaré más trabajos sin entregar y empezaré a estudiar con más antelación.</td>
+  </tr></tbody></table></div>
+  <div class="prediction-actions"><details class="prediction-more"><summary aria-label="Más información sobre una evidencia y una mejora concreta"><span aria-hidden="true">+</span></summary><div class="note"><h3>¿Qué es una evidencia?</h3><p>Un dato concreto que te ayuda a explicar la nota que esperas. Por ejemplo:</p><ul><li>Me falta un trabajo por entregar.</li><li>Solo he estudiado el día antes del examen.</li></ul><h3>¿Qué es una mejora concreta?</h3><p>Una acción que puedes llevar a la práctica para buscar una solución y mejorar. Relaciona esa acción con lo que te ha pasado:</p><ul><li><strong>Me falta un trabajo por entregar.</strong> → No dejaré más trabajos sin entregar.</li><li><strong>Solo he estudiado el día antes del examen.</strong> → Empezaré a estudiar con más antelación y dedicaré más tiempo a esta asignatura.</li></ul></div></details></div><p class="annotation">Esta reflexión es tuya.</p><button type="button" class="primary prediction-continue" data-go="2">Continuar →</button>`],
  ['Presentación del semáforo','¿Cómo funciona nuestra clase?','Miramos a la clase',
   () => `<div class="hanging-cards"><div class="hanging-card green"><div class="mini-traffic" aria-hidden="true"><i></i><i></i><i></i></div><h3>Verde</h3><p>Lo que funciona bien</p></div><div class="hanging-card orange"><div class="mini-traffic" aria-hidden="true"><i></i><i></i><i></i></div><h3>Naranja</h3><p>Lo que necesita mejorar</p></div><div class="hanging-card red"><div class="mini-traffic" aria-hidden="true"><i></i><i></i><i></i></div><h3>Rojo</h3><p>Lo que<br>nos<br>perjudica</p></div></div>`],
  ['Semáforo','Miramos nuestra clase, aspecto a aspecto','Miramos a la clase',
