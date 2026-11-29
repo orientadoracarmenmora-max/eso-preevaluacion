@@ -888,6 +888,39 @@ html,body{font:11pt/1.4 Arial,sans-serif!important;background:#fff!important;col
   border: 0;
   box-shadow: none;
 }
+
+@media screen and (max-width: 750px) {
+  #traffic .traffic-topic {
+    grid-template-columns: minmax(0, 1fr);
+    padding: .7rem;
+  }
+  #traffic .topic-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .35rem;
+  }
+  #traffic .traffic-topic .topic-name {
+    grid-template-columns: 1.35rem minmax(0, 1fr);
+    min-width: 0;
+    padding: .3rem 0;
+    gap: .35rem;
+    font-size: clamp(1.35rem, 6.1vw, 1.75rem);
+  }
+  #traffic .topic-word { overflow-wrap: anywhere; }
+  #traffic .topic-help summary { width: 2.75rem; height: 2.75rem; }
+  #traffic .lights { gap: .35rem; align-items: stretch; }
+  #traffic .lights label {
+    flex-direction: column;
+    gap: .2rem;
+    min-height: 3.2rem;
+    padding: .35rem .1rem;
+    font-size: .8rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #traffic .lights input { flex: none; margin: 0; }
+  .traffic-reminder { display: block; margin-top: .35em; font-size: .86em; }
+}
 </style>
 </head>
 <body>
@@ -1515,7 +1548,7 @@ const screens = [
  ['Presentación del semáforo','¿Cómo funciona nuestra clase?','Miramos a la clase',
   () => `<div class="hanging-cards"><div class="hanging-card green"><div class="mini-traffic" aria-hidden="true"><i></i><i></i><i></i></div><h3>Verde</h3><p>Lo que funciona bien</p></div><div class="hanging-card orange"><div class="mini-traffic" aria-hidden="true"><i></i><i></i><i></i></div><h3>Naranja</h3><p>Lo que necesita mejorar</p></div><div class="hanging-card red"><div class="mini-traffic" aria-hidden="true"><i></i><i></i><i></i></div><h3>Rojo</h3><p>Lo que<br>nos<br>perjudica</p></div></div>`],
  ['Semáforo','Miramos nuestra clase, aspecto a aspecto','Miramos a la clase',
-  () => `<p>Escuchad distintas opiniones y elegid un color por aspecto. Si no hay acuerdo, anotad la valoración de la mayoría. Hablad de situaciones sin mencionar nombres.</p>
+  () => `<p>Escuchad distintas opiniones y elegid un color por aspecto. Si no hay acuerdo, anotad la valoración de la mayoría. <span class="traffic-reminder">Hablad de situaciones sin mencionar nombres.</span></p>
   <div id="traffic"></div>`],
  ['Acuerdos de clase','¿Qué necesitamos mejorar y cambiar?','Miramos a la clase',
   () => `<div id="class-priorities"></div>`],
