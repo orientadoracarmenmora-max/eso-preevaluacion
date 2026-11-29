@@ -950,6 +950,19 @@ html,body{font:11pt/1.4 Arial,sans-serif!important;background:#fff!important;col
   .prediction-mobile-label { display: block; margin-bottom: .15rem; font-weight: 700; }
   .prediction-mobile-label small { display: block; font-size: .9em; font-weight: 400; }
 }
+
+@media screen and (max-width: 750px) {
+  #acta, #acta .acta-header-fields { grid-template-columns: minmax(0, 1fr); }
+  #acta :is(label, .acta-area, .acta-answer, .date-control, input, textarea) {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  #acta .date-control { width: 100%; }
+  #acta .date-control input[name="fecha"] { flex: 1 1 0; width: 0; font-size: 1rem; }
+  #acta .calendar-trigger { flex: 0 0 2.75rem; min-height: 44px; }
+  #acta :is(.acta-area, .acta-answer) { padding: .75rem; overflow-wrap: anywhere; }
+}
 </style>
 </head>
 <body>
