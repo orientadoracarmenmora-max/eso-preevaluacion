@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Repaso de Lengua con explicaciones escritas y lectura en voz alta.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self' blob:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'; font-src 'self' blob: data:">
+<title>Entiende a tu ritmo</title>
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" href="./favicon.svg?v=libro-voz" type="image/svg+xml">
+<link rel="stylesheet" href="./estilo.css?v=licencias-pie">
+
+<script type="module" src="./repaso.mjs?v=phonon-licencias-info-voces"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site"><div class="wrap mast"><span class="signature"><img src="./favicon.svg?v=libro-voz" alt="" width="32" height="32">Orientación educativa</span></div></header>
+<main class="wrap" id="contenido">
+<div class="reading-toolbar">
+<button class="reading-info info-small" type="button" id="reading-info" aria-controls="reading-credits" aria-label="Información" aria-haspopup="dialog">ⓘ</button>
+<details id="ajustes" class="card settings">
+<summary>Ajustes de accesibilidad</summary>
+<p id="voz-accesibilidad" class="note" hidden></p>
+<div class="settings-grid">
+<div><label for="tamano">Tamaño del texto</label><select id="tamano"><option value="normal">Normal</option><option value="pequeno">Más pequeño</option><option value="grande">Más grande</option></select></div>
+<div><label for="contraste">Contraste</label><select id="contraste"><option value="normal">Original</option><option value="alto">Blanco sobre negro</option><option value="claro">Negro sobre blanco</option></select></div>
+
+<div><label for="selector-voz">Voz de lectura</label><select id="selector-voz" autocomplete="off"><optgroup label="Phonon · Español de España"><option value="phonon:Guillermo" selected>Guillermo</option><option value="phonon:Nerea">Nerea</option><option value="phonon:Borja">Borja</option><option value="phonon:Noa">Noa</option><option value="phonon:Marcos">Marcos</option><option value="phonon:Candela">Candela</option><option value="phonon:Iker">Iker</option><option value="phonon:Celia">Celia</option><option value="phonon:Nuno">Nuno</option><option value="phonon:Alba">Alba</option><option value="phonon:Izan">Izan</option><option value="phonon:Alicia">Alicia</option></optgroup><option value="auto">Automática · Google o Borja</option><option value="piper">Piper Sharvard</option><option value="google">Google Español (si está disponible)</option><option value="local">Voz local en español</option></select></div>
+</div>
+</details>
+</div>
+<dialog id="reading-credits" class="card" aria-labelledby="reading-credits-title">
+<h2 id="reading-credits-title">Información</h2>
+
+<form method="dialog"><button type="submit" autofocus>Cerrar</button></form>
+<section id="licencias-documento" aria-label="Licencias del material"><p>Material didáctico original de Carmen Martínez Mora · <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a>.</p><section class="phonon-credits" aria-label="Voces y licencias"><p>Voces y licencias: <a href="https://huggingface.co/gradium/phonon-40m-es">Phonon 40M Español</a> de Gradium · versión Q8 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a> (uso no comercial). · <a href="https://huggingface.co/gradium/phonon-voices">Catálogo de voces de Gradium</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></section></section></dialog>
+<div class="opening">
+<div class="cover">
+<img class="cover-icon" src="./favicon.svg?v=libro-voz" alt="" width="76" height="76">
+<h1>Entiende <em>a tu ritmo</em></h1>
+</div>
+<section class="card upload" aria-labelledby="abrir">
+<h2 id="abrir">Elige un tema de Lengua</h2>
+<div class="row" id="temas">
+<button type="button" data-tema="0" aria-pressed="false">Las categorías gramaticales</button>
+<button type="button" data-tema="1" aria-pressed="false">El Romanticismo</button>
+<button id="cerrar" type="button" class="secondary" hidden>Cerrar tema</button>
+</div>
+</section>
+</div>
+<p id="estado" role="status" aria-atomic="true"></p>
+<section id="visor" class="card" hidden aria-labelledby="titulo">
+<h2 id="titulo" tabindex="-1"></h2>
+<fieldset id="niveles">
+<legend>Elige el nivel de lectura</legend>
+<div class="level-options">
+<label><input type="radio" name="nivel" value="original"><span><strong>Texto original</strong></span></label>
+<label><input type="radio" name="nivel" value="explanation" checked><span><strong>Explicación guiada</strong></span></label>
+<label><input type="radio" name="nivel" value="essential"><span><strong>Ideas esenciales</strong></span></label>
+</div>
+</fieldset>
+
+
+<div><label for="ritmo">Velocidad de lectura</label><select id="ritmo"><option value=".75">Más lenta</option><option value="1" selected>Normal</option><option value="1.25">Más rápida</option></select></div>
+<div id="visual-col">
+<p id="visual-nota" class="note"></p>
+<div id="visual" aria-hidden="true"></div>
+</div>
+
+<nav id="navegacion" aria-label="Navegación por páginas" class="nav">
+<button id="anterior" type="button" class="secondary" aria-label="Diapositiva anterior">←</button>
+<p id="posicion" class="eyebrow"></p>
+<button id="siguiente" type="button" class="secondary" aria-label="Diapositiva siguiente">→</button>
+</nav>
+<div class="voice">
+<div class="row audio">
+<button id="escuchar" type="button" aria-label="Escuchar nivel elegido" title="Escuchar nivel elegido"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button>
+<button id="pausar" type="button" class="secondary" aria-label="Pausar lectura" title="Pausar lectura" disabled>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path id="pausa-icono" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+</button>
+<button id="detener" type="button" class="secondary" aria-label="Detener lectura" title="Detener lectura" disabled><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+</div>
+
+<p id="voz-ayuda" class="note" role="status"></p>
+</div>
+
+<div class="text-actions row">
+<button id="ver-original" type="button" class="secondary" aria-expanded="false" aria-controls="texto-original">Ver el texto original</button>
+<button id="ver-explicacion" type="button" class="secondary" aria-expanded="false" aria-controls="texto-explicacion">Ver texto del nivel elegido</button>
+</div>
+<div id="texto-original" class="reading-panel" hidden><div id="original"></div></div>
+<div id="texto-explicacion" class="reading-panel" hidden>
+
+<div id="resultado" hidden>
+<h3 id="nivel-activo">Explicación guiada</h3><p id="explicacion"></p>
+
+</div>
+</div>
+</section>
+
+
+</main>
+<footer class="wrap author">Carmen Martínez Mora</footer>
+
+
+</body>
+</html>
